@@ -7,12 +7,10 @@ import {
   TrendingUp,
   Sparkles,
   Moon,
-  Clock,
   CalendarDays,
   Trophy,
   Receipt,
   Coffee,
-  CupSoda,
   Rocket,
   AlertTriangle,
   CheckCircle2,
@@ -21,19 +19,22 @@ import {
   ShoppingBasket,
   BadgePercent,
   Scale,
+  CupSoda,
 } from 'lucide-react';
 import { CONTENT } from './constants';
 
 const SLIDES = [
   'hero',
   'kpis',
-  'time',
-  'days',
-  'offer',
-  'singles',
-  'winners',
+  'categories',
+  'mixShift',
+  'topSellers',
+  'gains',
   'newItems',
   'decliners',
+  'resilient',
+  'time',
+  'diagnosis',
   'actions',
   'conclusion',
   'thanks',
@@ -137,20 +138,24 @@ function renderSlide(index: number) {
       return <SlideHero />;
     case 'kpis':
       return <SlideKpis />;
-    case 'time':
-      return <SlideTime />;
-    case 'days':
-      return <SlideDays />;
-    case 'offer':
-      return <SlideOffer />;
-    case 'singles':
-      return <SlideSingles />;
-    case 'winners':
-      return <SlideWinners />;
+    case 'categories':
+      return <SlideCategories />;
+    case 'mixShift':
+      return <SlideMixShift />;
+    case 'topSellers':
+      return <SlideRankedBars content={CONTENT.topSellers} tone="blue" />;
+    case 'gains':
+      return <SlideRankedBars content={CONTENT.gains} tone="emerald" />;
     case 'newItems':
       return <SlideNewItems />;
     case 'decliners':
       return <SlideDecliners />;
+    case 'resilient':
+      return <SlideResilient />;
+    case 'time':
+      return <SlideTime />;
+    case 'diagnosis':
+      return <SlideDiagnosis />;
     case 'actions':
       return <SlideActions />;
     case 'conclusion':
@@ -293,12 +298,24 @@ const SlideHero = () => {
             {highlights.map((h) => (
               <div
                 key={h.label}
-                className="p-3 lg:p-4 rounded-2xl bg-emerald-50 border border-emerald-200"
+                className={`p-3 lg:p-4 rounded-2xl border ${
+                  h.good ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200'
+                }`}
               >
-                <p className="text-xl lg:text-3xl font-black text-emerald-600 leading-none mb-1.5">
+                <p
+                  className={`text-xl lg:text-3xl font-black leading-none mb-1.5 ${
+                    h.good ? 'text-emerald-600' : 'text-rose-600'
+                  }`}
+                >
                   {h.value}
                 </p>
-                <p className="text-[11px] lg:text-sm font-bold text-emerald-800">{h.label}</p>
+                <p
+                  className={`text-[11px] lg:text-sm font-bold ${
+                    h.good ? 'text-emerald-800' : 'text-rose-800'
+                  }`}
+                >
+                  {h.label}
+                </p>
               </div>
             ))}
           </div>
@@ -316,10 +333,10 @@ const SlideHero = () => {
 
 /* ---------------------------------- KPIs ---------------------------------- */
 
-const KPI_ICONS = [Store, Receipt, CalendarDays, BadgePercent, Scale, ShoppingBasket];
+const KPI_ICONS = [Receipt, ShoppingBasket, CalendarDays, Store, Scale, BadgePercent];
 
 const SlideKpis = () => {
-  const { title, subtitle, cards } = CONTENT.kpis;
+  const { title, subtitle, prevLabel, cards, takeaway } = CONTENT.kpis;
 
   return (
     <div className="presentation-slide flex flex-col">
@@ -354,119 +371,74 @@ const SlideKpis = () => {
                 ) : null}
               </p>
               <p className="mt-1.5 text-[11px] lg:text-xs font-bold text-slate-400">
-                يونيو: {card.prev} {card.unit}
+                {prevLabel}: {card.prev} {card.unit}
               </p>
             </div>
           );
         })}
       </div>
+      <Takeaway text={takeaway} tone="amber" />
     </div>
   );
 };
 
-/* ----------------------------- Time (slots + hours) ----------------------- */
+/* -------------------------------- Categories ------------------------------- */
 
-const SlideTime = () => {
-  const { title, subtitle, max, slots, hoursLabel, hours, takeaway } = CONTENT.time;
+const SlideCategories = () => {
+  const { title, subtitle, max, items, takeaway } = CONTENT.categories;
 
   return (
     <div className="presentation-slide flex flex-col">
       <SlideHeader title={title} subtitle={subtitle} />
-      <div className="flex-1 flex flex-col justify-center min-h-0 gap-3 lg:gap-4">
-        <div className="bg-white rounded-2xl border-2 border-slate-100 shadow-sm px-3 lg:px-6 py-1.5 lg:py-2.5">
-          <div className="flex items-center justify-between py-1.5 lg:py-2 border-b border-slate-100">
-            <div className="flex items-center gap-4">
-              <span className="flex items-center gap-1.5 text-[10px] lg:text-xs font-bold text-slate-400">
-                <span className="w-4 h-1.5 lg:h-2 rounded-full bg-slate-300" /> يونيو
-              </span>
-              <span className="flex items-center gap-1.5 text-[10px] lg:text-xs font-bold text-slate-500">
-                <span className="w-4 h-1.5 lg:h-2 rounded-full bg-brand-blue" /> يوليو
-              </span>
-            </div>
-            <span className="text-[10px] lg:text-xs font-black text-slate-400">
-              الإيراد بالليرة (TL)
-            </span>
-          </div>
-          {slots.map((slot, i) => (
-            <div
-              key={slot.name}
-              className={`flex items-center gap-3 lg:gap-5 py-2 lg:py-3.5 text-right ${
-                i < slots.length - 1 ? 'border-b border-slate-100' : ''
-              } ${slot.highlight ? 'bg-amber-50/80 -mx-3 lg:-mx-6 px-3 lg:px-6 rounded-b-2xl' : ''}`}
-            >
-              <div className="w-20 lg:w-28 shrink-0">
-                <div className="flex items-center gap-1.5">
-                  {slot.highlight ? (
-                    <Moon size={14} className="text-amber-500" strokeWidth={2.5} />
-                  ) : null}
-                  <span className="text-xs lg:text-base font-black text-brand-blue">
-                    {slot.name}
-                  </span>
-                </div>
-                <p className="text-[9px] lg:text-[11px] font-bold text-slate-400">{slot.range}</p>
-              </div>
-              <div className="flex-1 flex flex-col gap-1 lg:gap-1.5 min-w-0">
-                <div className="h-1.5 lg:h-2.5 rounded-full bg-slate-100 overflow-hidden">
-                  <div
-                    className="h-full rounded-full bg-slate-300"
-                    style={{ width: `${(slot.prev / max) * 100}%` }}
-                  />
-                </div>
-                <div className="h-2 lg:h-3 rounded-full bg-slate-100 overflow-hidden">
-                  <div
-                    className={`h-full rounded-full ${
-                      slot.highlight
-                        ? 'bg-gradient-to-l from-amber-400 to-amber-500'
-                        : 'bg-brand-blue'
-                    }`}
-                    style={{ width: `${(slot.current / max) * 100}%` }}
-                  />
-                </div>
-              </div>
-              <div className="w-16 lg:w-24 shrink-0 flex flex-col items-start leading-tight">
-                <span className="text-[9px] lg:text-xs font-bold text-slate-400">
-                  {fmt(slot.prev)}
-                </span>
-                <span className="text-[11px] lg:text-base font-black text-brand-blue">
-                  {fmt(slot.current)}
-                </span>
-              </div>
-              <div className="w-16 lg:w-24 shrink-0 flex justify-start">
-                <span
-                  className={`px-2 lg:px-2.5 py-0.5 lg:py-1 rounded-full text-[10px] lg:text-sm font-black ${
-                    slot.highlight
-                      ? 'bg-amber-400 text-brand-blue shadow-sm'
-                      : 'bg-emerald-100 text-emerald-700'
-                  }`}
-                >
-                  {slot.delta}
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="flex items-center gap-2 lg:gap-3 flex-wrap">
-          <span className="text-[10px] lg:text-sm font-black text-slate-400 ml-1">
-            {hoursLabel}:
+      <div className="flex-1 flex flex-col justify-center min-h-0 gap-2 lg:gap-3">
+        <div className="flex items-center gap-4 justify-end">
+          <span className="flex items-center gap-1.5 text-[9px] lg:text-xs font-bold text-slate-400">
+            <span className="w-4 h-1.5 rounded-full bg-slate-300" /> صيف 2025
           </span>
-          {hours.map((h) => (
-            <span
-              key={h.hour}
-              className={`flex items-center gap-1.5 px-2.5 lg:px-3.5 py-1 lg:py-1.5 rounded-full text-[10px] lg:text-sm font-black ${
-                h.night
-                  ? 'bg-amber-100 text-amber-700 border border-amber-300'
-                  : 'bg-white text-brand-blue border border-slate-200'
+          <span className="flex items-center gap-1.5 text-[9px] lg:text-xs font-bold text-slate-500">
+            <span className="w-4 h-1.5 rounded-full bg-emerald-500" /> صيف 2026 (نموّ)
+          </span>
+          <span className="flex items-center gap-1.5 text-[9px] lg:text-xs font-bold text-slate-500">
+            <span className="w-4 h-1.5 rounded-full bg-rose-400" /> صيف 2026 (تراجع)
+          </span>
+        </div>
+        <div className="bg-white rounded-2xl border-2 border-slate-100 shadow-sm px-3 lg:px-5 py-1 lg:py-1.5">
+          {items.map((cat, i) => (
+            <div
+              key={cat.name}
+              className={`flex items-center gap-3 lg:gap-4 py-1 lg:py-1.5 text-right ${
+                i < items.length - 1 ? 'border-b border-slate-100' : ''
               }`}
             >
-              {h.night ? (
-                <Moon size={12} strokeWidth={2.5} />
-              ) : (
-                <Clock size={12} strokeWidth={2.5} />
-              )}
-              {h.hour}
-              <span className={h.night ? 'text-amber-500' : 'text-slate-400'}>{h.value}</span>
-            </span>
+              <span className="w-20 lg:w-28 text-[11px] lg:text-sm font-black text-brand-blue shrink-0">
+                {cat.name}
+              </span>
+              <div className="flex-1 flex flex-col gap-0.5 lg:gap-1 min-w-0">
+                <div className="h-1 lg:h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                  <div
+                    className="h-full rounded-full bg-slate-300"
+                    style={{ width: `${(cat.prev / max) * 100}%` }}
+                  />
+                </div>
+                <div className="h-1.5 lg:h-2 rounded-full bg-slate-100 overflow-hidden">
+                  <div
+                    className={`h-full rounded-full ${cat.good ? 'bg-emerald-500' : 'bg-rose-400'}`}
+                    style={{ width: `${(cat.current / max) * 100}%` }}
+                  />
+                </div>
+              </div>
+              <div className="w-24 lg:w-32 flex items-baseline gap-1.5 lg:gap-2 shrink-0 justify-start">
+                <span className="text-[11px] lg:text-sm font-black text-brand-blue">
+                  {fmt(cat.current)}
+                </span>
+                <span className="text-[8px] lg:text-[10px] font-bold text-slate-400">
+                  {fmt(cat.prev)}
+                </span>
+              </div>
+              <div className="w-16 lg:w-24 flex justify-start shrink-0">
+                <DeltaBadge delta={cat.delta} good={cat.good} />
+              </div>
+            </div>
           ))}
         </div>
       </div>
@@ -475,75 +447,10 @@ const SlideTime = () => {
   );
 };
 
-/* ---------------------------------- Days ---------------------------------- */
+/* -------------------------------- Mix shift -------------------------------- */
 
-const SlideDays = () => {
-  const { title, subtitle, max, items, takeaway } = CONTENT.days;
-
-  return (
-    <div className="presentation-slide flex flex-col">
-      <SlideHeader title={title} subtitle={subtitle} />
-      <div className="flex-1 flex flex-col justify-center min-h-0 gap-2 lg:gap-3">
-        <div className="flex items-center gap-4 justify-end">
-          <span className="flex items-center gap-1.5 text-[9px] lg:text-xs font-bold text-slate-400">
-            <span className="w-4 h-1.5 rounded-full bg-slate-300" /> يونيو
-          </span>
-          <span className="flex items-center gap-1.5 text-[9px] lg:text-xs font-bold text-slate-500">
-            <span className="w-4 h-1.5 rounded-full bg-emerald-500" /> يوليو (نموّ)
-          </span>
-          <span className="flex items-center gap-1.5 text-[9px] lg:text-xs font-bold text-slate-500">
-            <span className="w-4 h-1.5 rounded-full bg-rose-400" /> يوليو (تراجع)
-          </span>
-        </div>
-        <div className="bg-white rounded-2xl border-2 border-slate-100 shadow-sm px-3 lg:px-5 py-1 lg:py-1.5">
-          {items.map((day, i) => (
-            <div
-              key={day.name}
-              className={`flex items-center gap-3 lg:gap-4 py-1.5 lg:py-2 text-right ${
-                i < items.length - 1 ? 'border-b border-slate-100' : ''
-              }`}
-            >
-              <span className="w-14 lg:w-20 text-[11px] lg:text-sm font-black text-brand-blue shrink-0">
-                {day.name}
-              </span>
-              <div className="flex-1 flex flex-col gap-0.5 lg:gap-1 min-w-0">
-                <div className="h-1 lg:h-1.5 rounded-full bg-slate-100 overflow-hidden">
-                  <div
-                    className="h-full rounded-full bg-slate-300"
-                    style={{ width: `${(day.prev / max) * 100}%` }}
-                  />
-                </div>
-                <div className="h-1.5 lg:h-2 rounded-full bg-slate-100 overflow-hidden">
-                  <div
-                    className={`h-full rounded-full ${day.good ? 'bg-emerald-500' : 'bg-rose-400'}`}
-                    style={{ width: `${(day.current / max) * 100}%` }}
-                  />
-                </div>
-              </div>
-              <div className="w-20 lg:w-28 flex items-baseline gap-1.5 lg:gap-2 shrink-0 justify-start">
-                <span className="text-[11px] lg:text-sm font-black text-brand-blue">
-                  {fmt(day.current)}
-                </span>
-                <span className="text-[8px] lg:text-[10px] font-bold text-slate-400">
-                  {fmt(day.prev)}
-                </span>
-              </div>
-              <div className="w-14 lg:w-20 flex justify-start shrink-0">
-                <DeltaBadge delta={day.delta} good={day.good} />
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-      <Takeaway text={takeaway} tone="emerald" />
-    </div>
-  );
-};
-
-/* ---------------------------------- Offer --------------------------------- */
-
-const SlideOffer = () => {
-  const { title, subtitle, compare, tickets, takeaway } = CONTENT.offer;
+const SlideMixShift = () => {
+  const { title, subtitle, compare, replacementsLabel, replacements, takeaway } = CONTENT.mixShift;
 
   return (
     <div className="presentation-slide flex flex-col">
@@ -551,7 +458,7 @@ const SlideOffer = () => {
       <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-6 content-center min-h-0">
         <div className="flex flex-col gap-3 lg:gap-4 justify-center">
           <p className="text-[10px] lg:text-xs font-black text-slate-400 uppercase tracking-wide text-right">
-            الإيراد اليومي — قبل الإطلاق وبعده
+            حصة الكرواسون من إجمالي الوحدات
           </p>
           {compare.map((c, i) => (
             <div
@@ -606,83 +513,21 @@ const SlideOffer = () => {
           ))}
         </div>
 
-        <div className="flex flex-col gap-3 lg:gap-4 justify-center">
+        <div className="flex flex-col gap-2 lg:gap-2.5 justify-center">
           <p className="text-[10px] lg:text-xs font-black text-slate-400 uppercase tracking-wide text-right">
-            أثر العرض على السلة
+            {replacementsLabel}
           </p>
-          <div className="p-4 lg:p-6 rounded-2xl bg-emerald-50 border-2 border-emerald-300 text-right">
-            <p className="text-xs lg:text-sm font-bold text-emerald-700 mb-1.5">
-              {tickets.offer.label}
-            </p>
-            <p className="text-3xl lg:text-5xl font-black text-emerald-600 leading-none">
-              {tickets.offer.value}
-            </p>
-          </div>
-          <div className="p-4 lg:p-6 rounded-2xl bg-white border-2 border-slate-100 text-right">
-            <p className="text-xs lg:text-sm font-bold text-slate-500 mb-1.5">
-              {tickets.normal.label}
-            </p>
-            <p className="text-3xl lg:text-5xl font-black text-slate-400 leading-none">
-              {tickets.normal.value}
-            </p>
-          </div>
-        </div>
-      </div>
-      <Takeaway text={takeaway} tone="emerald" />
-    </div>
-  );
-};
-
-/* --------------------------------- Singles -------------------------------- */
-
-const SlideSingles = () => {
-  const { title, subtitle, stats, topLabel, topItems, takeaway } = CONTENT.singles;
-  const maxCount = topItems[0].count;
-
-  return (
-    <div className="presentation-slide flex flex-col">
-      <SlideHeader title={title} subtitle={subtitle} />
-      <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-6 content-center min-h-0">
-        <div className="flex flex-col gap-3 lg:gap-4 justify-center">
-          {stats.map((s) => (
+          {replacements.map((r) => (
             <div
-              key={s.label}
-              className="flex items-center justify-between p-4 lg:p-6 bg-white rounded-2xl border-2 border-slate-100 shadow-sm text-right"
+              key={r.name}
+              className="flex items-center justify-between gap-3 p-3 lg:p-4 bg-white rounded-xl border border-slate-100 shadow-sm text-right"
             >
-              <div>
-                <p className="text-xs lg:text-sm font-bold text-slate-500 mb-1.5">{s.label}</p>
-                <p className="text-lg lg:text-2xl font-black text-brand-blue leading-none">
-                  {s.current}
-                  <span className="text-xs lg:text-sm font-bold text-slate-400 mr-2">
-                    (يونيو: {s.prev})
-                  </span>
-                </p>
-              </div>
-              <DeltaBadge delta={s.delta} good={true} />
-            </div>
-          ))}
-        </div>
-
-        <div className="flex flex-col gap-2.5 lg:gap-3 justify-center">
-          <p className="text-[10px] lg:text-xs font-black text-slate-400 uppercase tracking-wide text-right">
-            {topLabel}
-          </p>
-          {topItems.map((item) => (
-            <div
-              key={item.name}
-              className="flex items-center gap-3 p-3 lg:p-4 bg-white rounded-xl border border-slate-100 shadow-sm text-right"
-            >
-              <span className="flex-1 text-xs lg:text-sm font-black text-brand-blue">
-                {item.name}
+              <span className="flex items-center gap-2.5 text-xs lg:text-base font-black text-brand-blue">
+                <CupSoda size={16} className="text-emerald-500 shrink-0" strokeWidth={2.5} />
+                {r.name}
               </span>
-              <div className="w-28 lg:w-36 h-2.5 rounded-full bg-slate-100 overflow-hidden shrink-0">
-                <div
-                  className="h-full rounded-full bg-gradient-to-l from-brand-orange to-brand-blue"
-                  style={{ width: `${(item.count / maxCount) * 100}%` }}
-                />
-              </div>
-              <span className="w-9 text-sm lg:text-base font-black text-slate-500 text-left shrink-0">
-                {item.count}
+              <span className="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-[11px] lg:text-sm font-black shrink-0">
+                {r.value}
               </span>
             </div>
           ))}
@@ -693,10 +538,24 @@ const SlideSingles = () => {
   );
 };
 
-/* --------------------------------- Winners -------------------------------- */
+/* -------------------------- Ranked bars (reusable) ------------------------- */
 
-const SlideWinners = () => {
-  const { title, subtitle, max, items, takeaway } = CONTENT.winners;
+type RankedBarsContent = {
+  title: string;
+  subtitle: string;
+  max: number;
+  items: { name: string; current: number; prev: string; delta: string; good: boolean }[];
+  takeaway: string;
+};
+
+const SlideRankedBars = ({
+  content,
+  tone,
+}: {
+  content: RankedBarsContent;
+  tone: 'blue' | 'emerald';
+}) => {
+  const { title, subtitle, max, items, takeaway } = content;
 
   return (
     <div className="presentation-slide flex flex-col">
@@ -705,27 +564,31 @@ const SlideWinners = () => {
         {items.map((item) => (
           <div
             key={item.name}
-            className="flex items-center gap-3 lg:gap-4 px-3 py-2 lg:p-4 bg-white rounded-xl border border-slate-100 shadow-sm text-right"
+            className="flex items-center gap-3 lg:gap-4 px-3 py-2 lg:p-3.5 bg-white rounded-xl border border-slate-100 shadow-sm text-right"
           >
-            <span className="w-48 lg:w-80 text-[11px] lg:text-base font-black text-brand-blue leading-tight shrink-0">
+            <span className="w-48 lg:w-72 text-[11px] lg:text-base font-black text-brand-blue leading-tight shrink-0">
               {item.name}
             </span>
             <div className="flex-1 h-2.5 lg:h-4 rounded-full bg-slate-100 overflow-hidden">
               <div
-                className="h-full rounded-full bg-gradient-to-l from-emerald-400 to-emerald-600"
+                className={`h-full rounded-full ${
+                  item.good
+                    ? tone === 'emerald'
+                      ? 'bg-gradient-to-l from-emerald-400 to-emerald-600'
+                      : 'bg-gradient-to-l from-brand-orange to-brand-blue'
+                    : 'bg-gradient-to-l from-rose-300 to-rose-500'
+                }`}
                 style={{ width: `${(item.current / max) * 100}%` }}
               />
             </div>
-            <div className="w-24 lg:w-32 flex flex-col items-start shrink-0 leading-tight">
-              <span className="text-[9px] lg:text-xs font-bold text-slate-400">
-                يونيو: {item.prev}
-              </span>
+            <div className="w-28 lg:w-36 flex flex-col items-start shrink-0 leading-tight">
+              <span className="text-[9px] lg:text-xs font-bold text-slate-400">{item.prev}</span>
               <span className="text-[11px] lg:text-base font-black text-brand-blue">
-                {fmt(item.current)} TL
+                {fmt(item.current)} وحدة
               </span>
             </div>
             <div className="w-20 lg:w-28 flex justify-start shrink-0">
-              <DeltaBadge delta={item.delta} good={true} />
+              <DeltaBadge delta={item.delta} good={item.good} />
             </div>
           </div>
         ))}
@@ -738,7 +601,7 @@ const SlideWinners = () => {
 /* -------------------------------- New items ------------------------------- */
 
 const SlideNewItems = () => {
-  const { title, subtitle, impact, items, more, takeaway } = CONTENT.newItems;
+  const { title, subtitle, impact, unit, items, more, takeaway } = CONTENT.newItems;
 
   return (
     <div className="presentation-slide flex flex-col">
@@ -773,7 +636,7 @@ const SlideNewItems = () => {
               </p>
               <p className="text-base lg:text-xl font-black text-emerald-600">
                 {item.value}
-                <span className="text-[10px] lg:text-xs font-bold text-slate-400 mr-1">TL</span>
+                <span className="text-[10px] lg:text-xs font-bold text-slate-400 mr-1">{unit}</span>
               </p>
             </div>
           ))}
@@ -783,7 +646,7 @@ const SlideNewItems = () => {
           <p className="text-[10px] lg:text-sm font-bold text-slate-400 text-right">{more}</p>
         ) : null}
       </div>
-      <Takeaway text={takeaway} tone="amber" />
+      <Takeaway text={takeaway} tone="emerald" />
     </div>
   );
 };
@@ -862,9 +725,230 @@ const SlideDecliners = () => {
   );
 };
 
+/* -------------------------------- Resilient ------------------------------- */
+
+const SlideResilient = () => {
+  const { title, subtitle, stats, topLabel, topItems, takeaway } = CONTENT.resilient;
+  const maxCount = topItems[0].count;
+
+  return (
+    <div className="presentation-slide flex flex-col">
+      <SlideHeader title={title} subtitle={subtitle} />
+      <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-6 content-center min-h-0">
+        <div className="flex flex-col gap-3 lg:gap-4 justify-center">
+          {stats.map((s) => (
+            <div
+              key={s.label}
+              className="flex items-center justify-between p-4 lg:p-6 bg-white rounded-2xl border-2 border-slate-100 shadow-sm text-right"
+            >
+              <div>
+                <p className="text-xs lg:text-sm font-bold text-slate-500 mb-1.5">{s.label}</p>
+                <p className="text-lg lg:text-2xl font-black text-brand-blue leading-none">
+                  {s.current}
+                  <span className="text-xs lg:text-sm font-bold text-slate-400 mr-2">
+                    (2025: {s.prev})
+                  </span>
+                </p>
+              </div>
+              <DeltaBadge delta={s.delta} good={true} />
+            </div>
+          ))}
+        </div>
+
+        <div className="flex flex-col gap-2.5 lg:gap-3 justify-center">
+          <p className="text-[10px] lg:text-xs font-black text-slate-400 uppercase tracking-wide text-right">
+            {topLabel}
+          </p>
+          {topItems.map((item) => (
+            <div
+              key={item.name}
+              className="flex items-center gap-3 p-3 lg:p-4 bg-white rounded-xl border border-slate-100 shadow-sm text-right"
+            >
+              <span className="flex-1 text-xs lg:text-sm font-black text-brand-blue">
+                {item.name}
+              </span>
+              <div className="w-28 lg:w-36 h-2.5 rounded-full bg-slate-100 overflow-hidden shrink-0">
+                <div
+                  className="h-full rounded-full bg-gradient-to-l from-brand-orange to-brand-blue"
+                  style={{ width: `${(item.count / maxCount) * 100}%` }}
+                />
+              </div>
+              <span className="w-16 text-sm lg:text-base font-black text-emerald-600 text-left shrink-0">
+                {item.display}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+      <Takeaway text={takeaway} tone="emerald" />
+    </div>
+  );
+};
+
+/* ------------------------------ Time pattern ------------------------------ */
+
+const SlideTime = () => {
+  const { title, subtitle, max, slots, takeaway } = CONTENT.time;
+
+  return (
+    <div className="presentation-slide flex flex-col">
+      <SlideHeader title={title} subtitle={subtitle} />
+      <div className="flex-1 flex flex-col justify-center min-h-0 gap-3 lg:gap-4">
+        <div className="bg-white rounded-2xl border-2 border-slate-100 shadow-sm px-3 lg:px-6 py-1.5 lg:py-2.5">
+          <div className="flex items-center justify-between py-1.5 lg:py-2 border-b border-slate-100">
+            <span className="flex items-center gap-1.5 text-[10px] lg:text-xs font-bold text-slate-500">
+              <span className="w-4 h-1.5 lg:h-2 rounded-full bg-brand-blue" /> نمو عدد المعاملات
+            </span>
+            <span className="text-[10px] lg:text-xs font-black text-slate-400">
+              2026 مقابل 2025 (%)
+            </span>
+          </div>
+          {slots.map((slot, i) => (
+            <div
+              key={slot.name}
+              className={`flex items-center gap-3 lg:gap-5 py-2.5 lg:py-4 text-right ${
+                i < slots.length - 1 ? 'border-b border-slate-100' : ''
+              } ${slot.highlight ? 'bg-amber-50/80 -mx-3 lg:-mx-6 px-3 lg:px-6' : ''}`}
+            >
+              <div className="w-24 lg:w-32 shrink-0">
+                <div className="flex items-center gap-1.5">
+                  {slot.highlight ? (
+                    <Moon size={14} className="text-amber-500" strokeWidth={2.5} />
+                  ) : null}
+                  <span className="text-xs lg:text-base font-black text-brand-blue">
+                    {slot.name}
+                  </span>
+                </div>
+                <p className="text-[9px] lg:text-[11px] font-bold text-slate-400">{slot.range}</p>
+              </div>
+              <div className="flex-1 min-w-0">
+                <div className="h-2.5 lg:h-4 rounded-full bg-slate-100 overflow-hidden">
+                  <div
+                    className={`h-full rounded-full ${
+                      slot.highlight
+                        ? 'bg-gradient-to-l from-amber-400 to-amber-500'
+                        : 'bg-brand-blue'
+                    }`}
+                    style={{ width: `${(slot.value / max) * 100}%` }}
+                  />
+                </div>
+              </div>
+              <div className="w-16 lg:w-24 shrink-0 flex justify-start">
+                <span
+                  className={`px-2 lg:px-2.5 py-0.5 lg:py-1 rounded-full text-[10px] lg:text-sm font-black ${
+                    slot.highlight
+                      ? 'bg-amber-400 text-brand-blue shadow-sm'
+                      : 'bg-emerald-100 text-emerald-700'
+                  }`}
+                >
+                  {slot.delta}
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <Takeaway text={takeaway} tone="blue" />
+    </div>
+  );
+};
+
+/* -------------------------------- Diagnosis ------------------------------- */
+
+const SlideDiagnosis = () => {
+  const { title, subtitle, compare, tickets, takeaway } = CONTENT.diagnosis;
+
+  return (
+    <div className="presentation-slide flex flex-col">
+      <SlideHeader title={title} subtitle={subtitle} />
+      <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-6 content-center min-h-0">
+        <div className="flex flex-col gap-3 lg:gap-4 justify-center">
+          <p className="text-[10px] lg:text-xs font-black text-slate-400 uppercase tracking-wide text-right">
+            كثافة السلة — وحدات لكل 100 معاملة
+          </p>
+          {compare.map((c, i) => (
+            <div
+              key={c.period}
+              className={`p-4 lg:p-6 rounded-2xl border-2 shadow-sm text-right ${
+                i === 1 ? 'bg-brand-blue border-brand-blue text-white' : 'bg-white border-slate-100'
+              }`}
+            >
+              <div className="flex items-center gap-2.5 mb-2">
+                <ShoppingBasket
+                  size={18}
+                  className={i === 1 ? 'text-amber-300' : 'text-slate-300'}
+                  strokeWidth={2.5}
+                />
+                <p
+                  className={`text-sm lg:text-base font-black ${
+                    i === 1 ? 'text-amber-300' : 'text-slate-500'
+                  }`}
+                >
+                  {c.period}
+                </p>
+              </div>
+              <div className="flex items-center justify-between gap-3">
+                <p
+                  className={`text-2xl lg:text-4xl font-black leading-none ${
+                    i === 1 ? 'text-white' : 'text-brand-blue'
+                  }`}
+                >
+                  {c.revenue}
+                </p>
+                {c.delta ? (
+                  <span className="px-2.5 lg:px-3 py-1 lg:py-1.5 rounded-full bg-rose-100 text-rose-700 text-xs lg:text-base font-black shadow-sm shrink-0">
+                    {c.delta}
+                  </span>
+                ) : null}
+              </div>
+              {c.details.length > 0 ? (
+                <div className="flex gap-4 mt-2">
+                  {c.details.map((d) => (
+                    <span
+                      key={d}
+                      className={`text-xs lg:text-sm font-bold ${
+                        i === 1 ? 'text-white/80' : 'text-slate-500'
+                      }`}
+                    >
+                      {d}
+                    </span>
+                  ))}
+                </div>
+              ) : null}
+            </div>
+          ))}
+        </div>
+
+        <div className="flex flex-col gap-3 lg:gap-4 justify-center">
+          <p className="text-[10px] lg:text-xs font-black text-slate-400 uppercase tracking-wide text-right">
+            حجم الفرصة
+          </p>
+          <div className="p-4 lg:p-6 rounded-2xl bg-white border-2 border-slate-100 text-right">
+            <p className="text-xs lg:text-sm font-bold text-slate-500 mb-1.5">
+              {tickets.offer.label}
+            </p>
+            <p className="text-3xl lg:text-5xl font-black text-slate-400 leading-none">
+              {tickets.offer.value}
+            </p>
+          </div>
+          <div className="p-4 lg:p-6 rounded-2xl bg-emerald-50 border-2 border-emerald-300 text-right">
+            <p className="text-xs lg:text-sm font-bold text-emerald-700 mb-1.5">
+              {tickets.normal.label}
+            </p>
+            <p className="text-3xl lg:text-5xl font-black text-emerald-600 leading-none">
+              {tickets.normal.value}
+            </p>
+          </div>
+        </div>
+      </div>
+      <Takeaway text={takeaway} tone="emerald" />
+    </div>
+  );
+};
+
 /* --------------------------------- Actions -------------------------------- */
 
-const ACTION_ICONS = [CalendarDays, Receipt, Coffee, Store, BadgePercent];
+const ACTION_ICONS = [Coffee, Target, Rocket, Moon];
 
 const SlideActions = () => {
   const { title, subtitle, items } = CONTENT.actions;
@@ -913,9 +997,15 @@ const SlideConclusion = () => {
           {stats.map((s) => (
             <div
               key={s.label}
-              className="flex flex-col items-center p-4 lg:p-7 bg-white rounded-2xl border-2 border-slate-100 shadow-sm text-center"
+              className={`flex flex-col items-center p-4 lg:p-7 rounded-2xl border-2 shadow-sm text-center ${
+                s.good ? 'bg-white border-slate-100' : 'bg-rose-50/60 border-rose-200'
+              }`}
             >
-              <p className="text-2xl lg:text-4xl font-black text-emerald-600 leading-none mb-2">
+              <p
+                className={`text-2xl lg:text-4xl font-black leading-none mb-2 ${
+                  s.good ? 'text-emerald-600' : 'text-rose-600'
+                }`}
+              >
                 {s.value}
               </p>
               <p className="text-xs lg:text-sm font-bold text-slate-500">{s.label}</p>
@@ -938,7 +1028,7 @@ const SlideConclusion = () => {
             <Target size={24} strokeWidth={2.25} />
           </div>
           <div>
-            <p className="text-xs lg:text-sm font-black text-amber-300 mb-1">الطبقة التالية</p>
+            <p className="text-xs lg:text-sm font-black text-amber-300 mb-1">الأولوية القادمة</p>
             <p className="text-sm lg:text-xl font-black leading-relaxed">{next}</p>
           </div>
         </div>
