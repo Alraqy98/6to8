@@ -74,27 +74,6 @@ export const CONTENT = {
       'كثير من العملاء باتوا يزورون المتجر من أجل مشروب واحد أو دونات أو حلوى أو عرض ترويجي، بدلًا من شراء عدة منتجات مخبوزة معًا — وهذا جوهر انكماش السلة.',
   },
 
-  productWinners: {
-    title: 'أبرز المنتجات في صيف 2026',
-    subtitle: 'الأكثر مبيعًا — مرتبة حسب حجم الوحدات',
-    items: [
-      { rank: 1, name: 'Water Premium', units: 1842, delta: '+820', good: true },
-      { rank: 2, name: 'Çay Bardak', units: 1700, delta: '+264', good: true },
-      { rank: 3, name: 'Iced Spanish Latte', units: 1538, delta: '+812', good: true },
-      { rank: 4, name: 'Hibiscus Juice', units: 1106, delta: '+1,077', good: true },
-      { rank: 5, name: 'Ice Latte', units: 980, delta: '+346', good: true },
-      { rank: 6, name: 'Standard Topped Donuts', units: 783, delta: '+633', good: true },
-      { rank: 7, name: 'Signature Donut', units: 710, delta: '+691', good: true },
-      { rank: 8, name: 'V60 Specialty Coffee', units: 618, delta: 'جديد', good: true },
-    ],
-    highlights: [
-      { label: 'المياه والشاي', desc: 'في صدارة القائمة' },
-      { label: 'القهوة الباردة', desc: 'نمو واسع (+812 سبانيش لاتيه)' },
-      { label: 'الدونات', desc: 'من 169 إلى 1,493 وحدة' },
-    ],
-    takeaway:
-      'معاملات 2026 تقودها المشروبات والمشتريات الصغيرة — المياه والشاي واللاتيه المثلج في المقدمة، مع نمو قوي في الدونات وإطلاق V60 الناجح.',
-  },
 
   newItems: {
     title: 'أداء المنتجات الجديدة',
