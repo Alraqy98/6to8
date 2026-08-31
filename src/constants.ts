@@ -49,7 +49,6 @@ export const CONTENT = {
       { name: 'عصير كركديه', prev: 29, current: 1106, delta: '+3,714%', good: true },
       { name: 'ليمونادة', prev: 428, current: 331, delta: '-22.7%', good: false },
       { name: 'فطور', prev: 248, current: 284, delta: '+14.5%', good: true },
-      { name: 'إضافات', prev: 290, current: 103, delta: '-64.5%', good: false },
     ],
     takeaway:
       'الكرواسون فقد 4,693 وحدة، عوّضتها الحلويات (+2,119) والقهوة الساخنة (+2,103) والدونات (+1,452) والقهوة الباردة (+1,230) والكركديه (+1,077) والمياه (+1,016) — تنويع صحي قلّل الاعتماد على الكرواسون، لكنه ساهم في تصغير السلال.',
@@ -75,45 +74,26 @@ export const CONTENT = {
       'كثير من العملاء باتوا يزورون المتجر من أجل مشروب واحد أو دونات أو حلوى أو عرض ترويجي، بدلًا من شراء عدة منتجات مخبوزة معًا — وهذا جوهر انكماش السلة.',
   },
 
-  topSellers: {
-    title: 'الأكثر مبيعًا في صيف 2026',
-    subtitle: 'المياه والشاي والمشروبات الباردة في الصدارة',
-    max: 1842,
-    unit: 'وحدة',
+  productWinners: {
+    title: 'أبرز المنتجات في صيف 2026',
+    subtitle: 'الأكثر مبيعًا — مرتبة حسب حجم الوحدات',
     items: [
-      { name: 'Water Premium', current: 1842, prev: '1,022', delta: '+820', good: true },
-      { name: 'Çay Bardak', current: 1700, prev: '1,436', delta: '+264', good: true },
-      { name: 'Iced Spanish Latte', current: 1538, prev: '726', delta: '+812', good: true },
-      { name: 'Hibiscus Juice', current: 1106, prev: '29', delta: '+1,077', good: true },
-      { name: 'Ice Latte', current: 980, prev: '634', delta: '+346', good: true },
-      { name: 'Danish Tut Berries', current: 831, prev: '1,307', delta: '-476', good: false },
-      { name: 'Standard Topped Donuts', current: 783, prev: '150', delta: '+633', good: true },
-      { name: 'Danish Strawberry', current: 782, prev: '1,069', delta: '-287', good: false },
-      { name: 'Signature Donut', current: 710, prev: '19', delta: '+691', good: true },
-      { name: 'Medovik', current: 669, prev: '352', delta: '+317', good: true },
+      { rank: 1, name: 'Water Premium', units: 1842, delta: '+820', good: true },
+      { rank: 2, name: 'Çay Bardak', units: 1700, delta: '+264', good: true },
+      { rank: 3, name: 'Iced Spanish Latte', units: 1538, delta: '+812', good: true },
+      { rank: 4, name: 'Hibiscus Juice', units: 1106, delta: '+1,077', good: true },
+      { rank: 5, name: 'Ice Latte', units: 980, delta: '+346', good: true },
+      { rank: 6, name: 'Standard Topped Donuts', units: 783, delta: '+633', good: true },
+      { rank: 7, name: 'Signature Donut', units: 710, delta: '+691', good: true },
+      { rank: 8, name: 'V60 Specialty Coffee', units: 618, delta: 'جديد', good: true },
+    ],
+    highlights: [
+      { label: 'المياه والشاي', desc: 'في صدارة القائمة' },
+      { label: 'القهوة الباردة', desc: 'نمو واسع (+812 سبانيش لاتيه)' },
+      { label: 'الدونات', desc: 'من 169 إلى 1,493 وحدة' },
     ],
     takeaway:
-      'وجود المياه والشاي على قمة القائمة يؤكد أن كثيرًا من معاملات 2026 كانت بقيادة المشروبات أو مشتريات إضافية صغيرة — لا سلال مخبوزات كاملة.',
-  },
-
-  gains: {
-    title: 'أكبر المكاسب بالوحدات',
-    subtitle: 'الكركديه والقهوة والدونات تقود النمو',
-    max: 1077,
-    items: [
-      { name: 'Hibiscus Juice', current: 1077, prev: '29 ← 1,106', delta: '+1,077', good: true },
-      { name: 'Water Premium', current: 820, prev: '1,022 ← 1,842', delta: '+820', good: true },
-      { name: 'Iced Spanish Latte', current: 812, prev: '726 ← 1,538', delta: '+812', good: true },
-      { name: 'Signature Donut', current: 691, prev: '19 ← 710', delta: '+691', good: true },
-      { name: 'Standard Topped Donuts', current: 633, prev: '150 ← 783', delta: '+633', good: true },
-      { name: 'V60 Specialty Coffee', current: 616, prev: '2 ← 618', delta: '+616', good: true },
-      { name: 'Halloumi Croissant', current: 349, prev: 'جديد ← 349', delta: 'جديد', good: true },
-      { name: 'Ice Latte + Chocolate Cookies', current: 346, prev: '+346 لكلٍّ منهما', delta: '+692', good: true },
-      { name: 'Espresso Double', current: 337, prev: '74 ← 411', delta: '+337', good: true },
-      { name: 'Pretzel', current: 328, prev: '1 ← 329', delta: '+328', good: true },
-    ],
-    takeaway:
-      'نمو القهوة واسع النطاق (سبانيش لاتيه مثلج، V60، إسبريسو دبل، آيس أمريكانو +249، قهوة تركية +237)، والدونات أصبحت مجموعة منتجات مهمة، ونمو الحلويات موزّع على ميدوفيك والكوكيز ولندن كيك وتيراميسو وسان سباستيان — لا على منتج واحد.',
+      'معاملات 2026 تقودها المشروبات والمشتريات الصغيرة — المياه والشاي واللاتيه المثلج في المقدمة، مع نمو قوي في الدونات وإطلاق V60 الناجح.',
   },
 
   newItems: {

@@ -28,8 +28,7 @@ const SLIDES = [
   'kpis',
   'categories',
   'mixShift',
-  'topSellers',
-  'gains',
+  'productWinners',
   'newItems',
   'decliners',
   'resilient',
@@ -142,10 +141,8 @@ function renderSlide(index: number) {
       return <SlideCategories />;
     case 'mixShift':
       return <SlideMixShift />;
-    case 'topSellers':
-      return <SlideRankedBars content={CONTENT.topSellers} tone="blue" />;
-    case 'gains':
-      return <SlideRankedBars content={CONTENT.gains} tone="emerald" />;
+    case 'productWinners':
+      return <SlideProductWinners />;
     case 'newItems':
       return <SlideNewItems />;
     case 'decliners':
@@ -538,60 +535,56 @@ const SlideMixShift = () => {
   );
 };
 
-/* -------------------------- Ranked bars (reusable) ------------------------- */
+/* --------------------------- Product winners --------------------------- */
 
-type RankedBarsContent = {
-  title: string;
-  subtitle: string;
-  max: number;
-  items: { name: string; current: number; prev: string; delta: string; good: boolean }[];
-  takeaway: string;
-};
-
-const SlideRankedBars = ({
-  content,
-  tone,
-}: {
-  content: RankedBarsContent;
-  tone: 'blue' | 'emerald';
-}) => {
-  const { title, subtitle, max, items, takeaway } = content;
+const SlideProductWinners = () => {
+  const { title, subtitle, items, highlights, takeaway } = CONTENT.productWinners;
 
   return (
     <div className="presentation-slide flex flex-col">
       <SlideHeader title={title} subtitle={subtitle} />
-      <div className="flex-1 flex flex-col gap-2 lg:gap-3 justify-center min-h-0">
-        {items.map((item) => (
-          <div
-            key={item.name}
-            className="flex items-center gap-3 lg:gap-4 px-3 py-2 lg:p-3.5 bg-white rounded-xl border border-slate-100 shadow-sm text-right"
-          >
-            <span className="w-48 lg:w-72 text-[11px] lg:text-base font-black text-brand-blue leading-tight shrink-0">
-              {item.name}
-            </span>
-            <div className="flex-1 h-2.5 lg:h-4 rounded-full bg-slate-100 overflow-hidden">
-              <div
-                className={`h-full rounded-full ${
-                  item.good
-                    ? tone === 'emerald'
-                      ? 'bg-gradient-to-l from-emerald-400 to-emerald-600'
-                      : 'bg-gradient-to-l from-brand-orange to-brand-blue'
-                    : 'bg-gradient-to-l from-rose-300 to-rose-500'
-                }`}
-                style={{ width: `${(item.current / max) * 100}%` }}
-              />
+      <div className="flex-1 flex flex-col justify-center min-h-0 gap-3 lg:gap-4">
+        <div className="grid grid-cols-3 gap-2 lg:gap-3">
+          {highlights.map((h) => (
+            <div
+              key={h.label}
+              className="p-3 lg:p-4 rounded-xl bg-brand-blue/5 border border-brand-blue/10 text-right"
+            >
+              <p className="text-[11px] lg:text-sm font-black text-brand-blue">{h.label}</p>
+              <p className="text-[10px] lg:text-xs font-bold text-slate-500 mt-0.5">{h.desc}</p>
             </div>
-            <div className="w-28 lg:w-36 flex flex-col items-start shrink-0 leading-tight">
-              <span className="text-[9px] lg:text-xs font-bold text-slate-400">{item.prev}</span>
-              <span className="text-[11px] lg:text-base font-black text-brand-blue">
-                {fmt(item.current)} وحدة
+          ))}
+        </div>
+
+        <div className="bg-white rounded-2xl border-2 border-slate-100 shadow-sm overflow-hidden">
+          <div className="grid grid-cols-[2rem_1fr_5rem_5rem] lg:grid-cols-[2.5rem_1fr_6rem_6rem] gap-2 lg:gap-3 px-3 lg:px-5 py-2 lg:py-2.5 bg-slate-50 border-b border-slate-100 text-[10px] lg:text-xs font-black text-slate-400">
+            <span className="text-center">#</span>
+            <span>المنتج</span>
+            <span className="text-left">2026</span>
+            <span className="text-left">التغيّر</span>
+          </div>
+          {items.map((item, i) => (
+            <div
+              key={item.name}
+              className={`grid grid-cols-[2rem_1fr_5rem_5rem] lg:grid-cols-[2.5rem_1fr_6rem_6rem] gap-2 lg:gap-3 items-center px-3 lg:px-5 py-2 lg:py-2.5 text-right ${
+                i < items.length - 1 ? 'border-b border-slate-100' : ''
+              }`}
+            >
+              <span className="text-center text-xs lg:text-sm font-black text-slate-400">
+                {item.rank}
+              </span>
+              <span className="text-[11px] lg:text-base font-black text-brand-blue leading-tight">
+                {item.name}
+              </span>
+              <span className="text-left text-[11px] lg:text-base font-black text-brand-blue">
+                {fmt(item.units)}
+              </span>
+              <span className="text-left">
+                <DeltaBadge delta={item.delta} good={item.good} />
               </span>
             </div>
-            <div className="w-20 lg:w-28 flex justify-start shrink-0">
-              <DeltaBadge delta={item.delta} good={item.good} />
-            </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
       <Takeaway text={takeaway} tone="blue" />
     </div>
